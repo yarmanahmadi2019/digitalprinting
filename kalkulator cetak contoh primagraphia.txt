@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimaPrint - Solusi Cetak Cepat & Berkualitas | Inspirasi Primagraphia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        cmyk: {
+                            cyan: '#00adef',
+                            magenta: '#ec008c',
+                            yellow: '#fff200',
+                            key: '#231f20'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Alpine.js for high-fidelity interactive state management -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* CMYK Gradient Text & Border */
+        .cmyk-text {
+            background: linear-gradient(to right, #00adef, #ec008c, #fcc419);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cmyk-border {
+            border-image: linear-gradient(to right, #00adef, #ec008c, #fcc419) 1;
+        }
+        .cmyk-bg-gradient {
+            background: linear-gradient(135deg, #00adef 0%, #ec008c 50%, #fcc419 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden" x-data="globalApp">
+
+    <!-- Top Alert Bar -->
+    <div class="bg-slate-900 text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-bullhorn text-cyan-400 mr-2 animate-bounce"></i>Cetak Online 24/7 Hari Kerja Terpercaya!</span>
+                <span class="hidden md:inline text-slate-400">|</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-phone text-pink-400 mr-1"></i> Hot Line: (021) 555-7890</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#branches" class="hover:text-cyan-400 transition-colors"><i class="fa-solid fa-map-marker-alt mr-1 text-yellow-400"></i> Lokasi Cabang</a>
+                <a href="#order-track" class="hover:text-pink-400 transition-colors"><i class="fa-solid fa-truck-fast mr-1"></i> Lacak Pesanan</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between gap-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group flex-shrink-0">
+                    <div class="relative w-10 h-10 flex items-center justify-center rounded-lg bg-slate-950 overflow-hidden shadow-md">
+                        <div class="absolute inset-0 cmyk-bg-gradient opacity-85 group-hover:rotate-180 transition-transform duration-700"></div>
+                        <span class="relative text-white font-black text-xl tracking-tighter z-10">P</span>
+                    </div>
+                    <div>
+                        <span class="font-black text-2xl tracking-tight text-slate-900">Prima<span class="text-cyan-500">Print</span></span>
+                        <p class="text-[9px] text-slate-400 tracking-widest uppercase font-bold -mt-1">Digital Printing Expert</p>
+                    </div>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-lg relative">
+                    <input type="text" placeholder="Cari produk cetak... (kartu nama, banner, stiker)" 
+                           class="w-full bg-slate-50 border border-slate-200 rounded-full py-2 px-5 pl-11 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all" />
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center gap-4">
+                    <!-- Action Buttons -->
+                    <button @click="cartDrawerOpen = true" class="relative p-2.5 text-slate-700 hover:text-cyan-500 hover:bg-slate-50 rounded-full transition-all">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span x-show="cart.length > 0" x-text="cart.length" class="absolute -top-1 -right-1 bg-pink-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm animate-pulse" x-cloak></span>
+                    </button>
+
+                    <a href="#calculator" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg hover:shadow-cyan-500/20 transition-all duration-300">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Hitung Biaya</span>
+                    </a>
+
+                    <!-- Mobile Menu Trigger -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 text-slate-700 hover:text-cyan-500 transition-colors">
+                        <i class="fa-solid fa-bars text-xl" x-show="!mobileMenuOpen"></i>
+                        <i class="fa-solid fa-xmark text-xl" x-show="mobileMenuOpen" x-cloak></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-collapse class="md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3" x-cloak>
+            <div class="relative w-full mb-3">
+                <input type="text" placeholder="Cari produk..." class="w-full bg-slate-100 border-none rounded-lg py-2.5 px-4 pl-10 text-sm focus:ring-2 focus:ring-cyan-500" />
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            </div>
+            <a href="#categories" @click="mobileMenuOpen = false" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 rounded-lg font-medium transition-colors">Kategori Cetak</a>
+            <a href="#calculator" @click="mobileMenuOpen = false" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 rounded-lg font-medium transition-colors">Kalkulator Harga</a>
+            <a href="#branches" @click="mobileMenuOpen = false" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 rounded-lg font-medium transition-colors">Lokasi Cabang</a>
+            <a href="#order-track" @click="mobileMenuOpen = false" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 rounded-lg font-medium transition-colors">Lacak Pesanan</a>
+            <a href="#calculator" @click="mobileMenuOpen = false" class="flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-2.5 rounded-lg">
+                <i class="fa-solid fa-calculator"></i> Hitung Biaya Sekarang
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section (Dynamic Carousel Slider) -->
+    <section class="relative bg-slate-900 text-white overflow-hidden" x-data="heroCarousel">
+        <!-- Background decorative vectors -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
+
+        <!-- Slides Container -->
+        <div class="relative h-[480px] md:h-[580px] flex items-center">
+            <!-- Slide 1 -->
+            <div x-show="activeSlide === 1" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0 translate-x-12" x-transition:enter-end="opacity-100 translate-x-0" class="absolute inset-0 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 py-12">
+                <div class="max-w-xl text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> EXPRES SERVICE 24 JAM
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-none mb-6">
+                        Cetak Cepat,<br/>Hasil <span class="cmyk-text">Sempurna!</span>
+                    </h1>
+                    <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed">
+                        Nikmati kemudahan cetak spanduk, brosur, kartu nama, hingga kemasan secara online. Berkualitas tinggi dengan proses produksi tercepat di kelasnya.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#calculator" class="bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-400 p-[2px] rounded-full transition-transform hover:scale-105 shadow-xl shadow-cyan-500/10">
+                            <span class="block bg-slate-900 text-white hover:bg-transparent transition-colors px-8 py-3 rounded-full text-sm font-bold">
+                                Mulai Cetak Online
+                            </span>
+                        </a>
+                        <a href="#featured" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-8 py-3.5 rounded-full border border-slate-700 transition-colors">
+                            Lihat Produk
+                        </a>
+                    </div>
+                </div>
+                <!-- Interactive Graphic side -->
+                <div class="hidden md:flex flex-1 justify-center relative">
+                    <div class="relative w-80 h-80 lg:w-96 lg:h-96">
+                        <div class="absolute inset-0 rounded-full border-4 border-dashed border-cyan-500/30 animate-[spin_40s_linear_infinite]"></div>
+                        <div class="absolute inset-4 rounded-full border-4 border-dashed border-pink-500/30 animate-[spin_20s_linear_infinite_reverse]"></div>
+                        <!-- Virtual printing preview object -->
+                        <div class="absolute inset-12 bg-slate-800 rounded-3xl shadow-2xl p-6 flex flex-col justify-between border border-slate-700 hover:rotate-3 transition-transform duration-300">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-slate-400">MOCKUP PREVIEW</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 font-semibold">READY TO PRINT</span>
+                            </div>
+                            <div class="my-auto space-y-3">
+                                <div class="h-2 bg-cyan-400 rounded w-3/4"></div>
+                                <div class="h-2 bg-pink-400 rounded w-1/2"></div>
+                                <div class="h-2 bg-yellow-400 rounded w-5/6"></div>
+                                <div class="h-2 bg-slate-600 rounded w-2/3"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-slate-400 border-t border-slate-700/50 pt-4">
+                                <span>CMYK MODE</span>
+                                <span class="font-mono text-cyan-400">#PR0-2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div x-show="activeSlide === 2" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0 translate-x-12" x-transition:enter-end="opacity-100 translate-x-0" class="absolute inset-0 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 py-12" x-cloak>
+                <div class="max-w-xl text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-400 mb-6">
+                        <i class="fa-solid fa-fire"></i> TERPOPULER
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-none mb-6">
+                        Satu Platform<br/>Semua Kebutuhan <span class="text-pink-500">Event</span>
+                    </h1>
+                    <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed">
+                        Cetak banner besar, stiker decal, poster, merchandise premium, x-banner, hingga kartu nama eceran maupun partai besar. Solusi branding instan.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#calculator" class="bg-pink-500 hover:bg-pink-600 text-white text-sm font-bold px-8 py-3.5 rounded-full shadow-lg shadow-pink-500/20 transition-all hover:scale-105 text-center">
+                            Hitung Instan Sekarang
+                        </a>
+                        <a href="#branches" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-8 py-3.5 rounded-full border border-slate-700 transition-colors">
+                            <i class="fa-solid fa-map-marker-alt"></i> Temukan Cabang
+                        </a>
+                    </div>
+                </div>
+                <!-- Product grid miniature -->
+                <div class="hidden md:grid grid-cols-2 gap-4 flex-1 max-w-md mx-auto">
+                    <div class="p-4 bg-slate-800 border border-slate-700 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fa-solid fa-image text-4xl text-cyan-400 mb-2"></i>
+                        <span class="font-bold text-sm block">Banner / Spanduk</span>
+                        <span class="text-[10px] text-slate-400">Mulai 15rb/m²</span>
+                    </div>
+                    <div class="p-4 bg-slate-800 border border-slate-700 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fa-solid fa-address-card text-4xl text-pink-400 mb-2"></i>
+                        <span class="font-bold text-sm block">Kartu Nama</span>
+                        <span class="text-[10px] text-slate-400">Mulai 19rb/box</span>
+                    </div>
+                    <div class="p-4 bg-slate-800 border border-slate-700 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fa-solid fa-file-invoice text-4xl text-yellow-400 mb-2"></i>
+                        <span class="font-bold text-sm block">Brosur / Leaflet</span>
+                        <span class="text-[10px] text-slate-400">Mulai 120rb/rim</span>
+                    </div>
+                    <div class="p-4 bg-slate-800 border border-slate-700 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fa-solid fa-mug-hot text-4xl text-emerald-400 mb-2"></i>
+                        <span class="font-bold text-sm block">Merchandise</span>
+                        <span class="text-[10px] text-slate-400">Cetak Satuan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2">
+            <button @click="activeSlide = 1" :class="activeSlide === 1 ? 'bg-cyan-500 w-8' : 'bg-slate-600 w-2'" class="h-2 rounded-full transition-all duration-300"></button>
+            <button @click="activeSlide = 2" :class="activeSlide === 2 ? 'bg-pink-500 w-8' : 'bg-slate-600 w-2'" class="h-2 rounded-full transition-all duration-300"></button>
+        </div>
+    </section>
+
+    <!-- Quick Features Stats -->
+    <section class="relative z-10 -mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-4 transition-transform hover:-translate-y-1">
+                <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Express Service</h3>
+                    <p class="text-xs text-slate-500">Cetak super cepat</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-4 transition-transform hover:-translate-y-1">
+                <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Garansi Kualitas</h3>
+                    <p class="text-xs text-slate-500">Hasil tajam & solid</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-4 transition-transform hover:-translate-y-1">
+                <div class="w-12 h-12 rounded-xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Harga Kompetitif</h3>
+                    <p class="text-xs text-slate-500">Sesuai volume order</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-4 transition-transform hover:-translate-y-1">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Kirim Nasional</h3>
+                    <p class="text-xs text-slate-500">Dukungan kargo andal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Category Tabs -->
+    <section id="categories" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight">Kategori Terpopuler</h2>
+            <p class="text-slate-600 mt-2">Pilih kategori produk cetak yang paling sesuai untuk branding dan kebutuhan event Anda.</p>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            <!-- Cat 1 -->
+            <a href="#calculator" @click="selectProduct('banner')" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-cyan-400 hover:shadow-md text-center transition-all">
+                <div class="w-16 h-16 mx-auto rounded-full bg-cyan-50 group-hover:bg-cyan-100 text-cyan-500 flex items-center justify-center text-2xl mb-4 transition-colors">
+                    <i class="fa-solid fa-scroll"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm group-hover:text-cyan-600 transition-colors">Spanduk / Banner</h4>
+                <p class="text-xs text-slate-400 mt-1">Indoor & Outdoor</p>
+            </a>
+            <!-- Cat 2 -->
+            <a href="#calculator" @click="selectProduct('kartu')" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-pink-400 hover:shadow-md text-center transition-all">
+                <div class="w-16 h-16 mx-auto rounded-full bg-pink-50 group-hover:bg-pink-100 text-pink-500 flex items-center justify-center text-2xl mb-4 transition-colors">
+                    <i class="fa-solid fa-address-card"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm group-hover:text-pink-600 transition-colors">Kartu Nama</h4>
+                <p class="text-xs text-slate-400 mt-1">Cepat & Custom</p>
+            </a>
+            <!-- Cat 3 -->
+            <a href="#calculator" @click="selectProduct('brosur')" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-yellow-500 hover:shadow-md text-center transition-all">
+                <div class="w-16 h-16 mx-auto rounded-full bg-yellow-50 group-hover:bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl mb-4 transition-colors">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm group-hover:text-yellow-600 transition-colors">Brosur / Leaflet</h4>
+                <p class="text-xs text-slate-400 mt-1">Satu Sisi / Bolak Balik</p>
+            </a>
+            <!-- Cat 4 -->
+            <a href="#calculator" @click="selectProduct('stiker')" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-emerald-400 hover:shadow-md text-center transition-all">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 group-hover:bg-emerald-100 text-emerald-500 flex items-center justify-center text-2xl mb-4 transition-colors">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm group-hover:text-emerald-600 transition-colors">Stiker Label</h4>
+                <p class="text-xs text-slate-400 mt-1">A3+ Kiss/Die Cut</p>
+            </a>
+            <!-- Cat 5 -->
+            <a href="#calculator" @click="selectProduct('buku')" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-400 hover:shadow-md text-center transition-all">
+                <div class="w-16 h-16 mx-auto rounded-full bg-indigo-50 group-hover:bg-indigo-100 text-indigo-500 flex items-center justify-center text-2xl mb-4 transition-colors">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm group-hover:text-indigo-600 transition-colors">Buku & Katalog</h4>
+                <p class="text-xs text-slate-400 mt-1">Perfect Binding</p>
+            </a>
+            <!-- Cat 6 -->
+            <a href="#calculator" @click="selectProduct('mug')" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-rose-400 hover:shadow-md text-center transition-all">
+                <div class="w-16 h-16 mx-auto rounded-full bg-rose-50 group-hover:bg-rose-100 text-rose-500 flex items-center justify-center text-2xl mb-4 transition-colors">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm group-hover:text-rose-600 transition-colors">Merchandise</h4>
+                <p class="text-xs text-slate-400 mt-1">Mug, Tumbler, Kaos</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Star Feature: Interactive Print Calculator -->
+    <section id="calculator" class="py-16 bg-slate-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded bg-gradient-to-r from-cyan-500 to-pink-500 text-white">Online Estimator</span>
+                <h2 class="text-3xl md:text-4xl font-black tracking-tight mt-4">Kalkulator Biaya Cetak Instan</h2>
+                <p class="text-slate-400 mt-2">Dapatkan estimasi harga real-time, sesuaikan bahan & kuantitas secara langsung tanpa antre.</p>
+            </div>
+
+            <!-- Dynamic Form Wrapper -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Form Controls (7 Columns) -->
+                <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                    <!-- Product Selector -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-300 mb-3"><i class="fa-solid fa-print text-cyan-400 mr-1"></i> Pilih Produk Utama</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <button @click="setProduct('banner')" :class="calc.product === 'banner' ? 'border-2 border-cyan-400 bg-cyan-950/20 text-white' : 'border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400'" class="p-3 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-center">
+                                <i class="fa-solid fa-scroll text-lg"></i>
+                                <span class="text-xs font-bold">Banner</span>
+                            </button>
+                            <button @click="setProduct('kartu')" :class="calc.product === 'kartu' ? 'border-2 border-cyan-400 bg-cyan-950/20 text-white' : 'border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400'" class="p-3 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-center">
+                                <i class="fa-solid fa-address-card text-lg"></i>
+                                <span class="text-xs font-bold">Kartu Nama</span>
+                            </button>
+                            <button @click="setProduct('stiker')" :class="calc.product === 'stiker' ? 'border-2 border-cyan-400 bg-cyan-950/20 text-white' : 'border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400'" class="p-3 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-center">
+                                <i class="fa-solid fa-tags text-lg"></i>
+                                <span class="text-xs font-bold">Stiker A3+</span>
+                            </button>
+                            <button @click="setProduct('brosur')" :class="calc.product === 'brosur' ? 'border-2 border-cyan-400 bg-cyan-950/20 text-white' : 'border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400'" class="p-3 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-center">
+                                <i class="fa-solid fa-file-invoice text-lg"></i>
+                                <span class="text-xs font-bold">Brosur A4</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Material Options (Changes based on product selection) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-300 mb-2"><i class="fa-solid fa-layer-group text-pink-400 mr-1"></i> Jenis Bahan</label>
+                        <select x-model="calc.material" @change="updateCalculation" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 text-sm focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                            <template x-for="item in materials[calc.product]" :key="item.id">
+                                <option :value="item.id" x-text="item.name"></option>
+                            </template>
+                        </select>
+                    </div>
+
+                    <!-- Size & Finishing Row -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <!-- Size -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2"><i class="fa-solid fa-expand text-yellow-400 mr-1"></i> Ukuran</label>
+                            <select x-model="calc.size" @change="updateCalculation" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 text-sm focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                                <template x-for="item in sizes[calc.product]" :key="item.id">
+                                    <option :value="item.id" x-text="item.name"></option>
+                                </template>
+                            </select>
+                        </div>
+                        <!-- Finishing -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2"><i class="fa-solid fa-star text-emerald-400 mr-1"></i> Finishing</label>
+                            <select x-model="calc.finishing" @change="updateCalculation" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 text-sm focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                                <template x-for="item in finishings[calc.product]" :key="item.id">
+                                    <option :value="item.id" x-text="item.name"></option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Input with Helper Sliders -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-slate-300"><i class="fa-solid fa-calculator text-indigo-400 mr-1"></i> Kuantitas / Jumlah Cetak</label>
+                            <span class="text-xs text-slate-400">Min. pemesanan: 1</span>
+                        </div>
+                        <div class="flex gap-4 items-center">
+                            <div class="relative flex-1">
+                                <input type="number" x-model.number="calc.qty" @input="updateCalculation" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 text-sm focus:ring-2 focus:ring-cyan-500 focus:outline-none" min="1" />
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-500" x-text="getQtyUnit()"></span>
+                            </div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <button @click="adjustQty(-10)" class="w-10 h-10 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center font-bold text-slate-300">-10</button>
+                                <button @click="adjustQty(10)" class="w-10 h-10 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center font-bold text-slate-300">+10</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Pricing Panel / Live Quote Summary (5 Columns) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                        <!-- Cyan & Magenta subtle backlights -->
+                        <div class="absolute -top-20 -right-20 w-48 h-48 bg-cyan-500/10 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-pink-500/10 rounded-full blur-2xl"></div>
+
+                        <div class="relative z-10">
+                            <h3 class="text-lg font-bold text-slate-300 border-b border-slate-800/80 pb-4 mb-4 flex justify-between items-center">
+                                <span>Ringkasan Order</span>
+                                <span class="text-xs bg-cyan-500/10 text-cyan-400 px-2.5 py-1 rounded font-mono" x-text="'ID: ' + calc.quoteId"></span>
+                            </h3>
+
+                            <!-- Specifications Breakdown -->
+                            <div class="space-y-3.5 mb-6 text-sm">
+                                <div class="flex justify-between items-center text-slate-400">
+                                    <span>Produk:</span>
+                                    <span class="text-white font-bold" x-text="getProductName(calc.product)">-</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-400">
+                                    <span>Bahan:</span>
+                                    <span class="text-white font-medium" x-text="getMaterialName(calc.product, calc.material)">-</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-400">
+                                    <span>Ukuran:</span>
+                                    <span class="text-white font-medium" x-text="getSizeName(calc.product, calc.size)">-</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-400">
+                                    <span>Finishing:</span>
+                                    <span class="text-white font-medium" x-text="getFinishingName(calc.product, calc.finishing)">-</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-400">
+                                    <span>Volume:</span>
+                                    <span class="text-white font-medium" x-text="calc.qty + ' ' + getQtyUnit()">-</span>
+                                </div>
+                            </div>
+
+                            <!-- Live Price Display -->
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 mb-6">
+                                <span class="text-xs text-slate-400 block mb-1">Total Estimasi Harga (Rp)</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl font-black text-cyan-400 tracking-tight" x-text="formatRupiah(calc.totalPrice)">Rp 0</span>
+                                    <span class="text-[10px] text-slate-500">Estimasi Bersih</span>
+                                </div>
+                                <p class="text-[10px] text-slate-500 mt-2"><i class="fa-solid fa-circle-info text-yellow-500"></i> Harga sewaktu-waktu dapat berubah tergantung ketersediaan stok bahan baku.</p>
+                            </div>
+
+                            <!-- Action Triggers -->
+                            <div class="space-y-3">
+                                <button @click="addToCart" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-cyan-500/20 hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-cart-plus text-lg"></i> Tambah Ke Keranjang
+                                </button>
+                                <button @click="sendWhatsApp" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i> Konsultasi via WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Hot Deals / Best Sellers Section -->
+    <section id="featured" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div>
+                    <h2 class="text-3xl font-black text-slate-900 tracking-tight">Paling Banyak Dicari</h2>
+                    <p class="text-slate-600 mt-2">Daftar produk dengan order repeat rate tertinggi oleh para mitra bisnis kami.</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-4 py-1.5 bg-white border border-slate-200 rounded-full text-xs font-bold text-slate-700 shadow-sm"><i class="fa-solid fa-fire text-red-500 mr-1"></i> Best-Sellers</span>
+                </div>
+            </div>
+
+            <!-- Product Grid cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="relative bg-slate-100 rounded-2xl h-48 flex items-center justify-center overflow-hidden mb-5">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-400/20 to-blue-400/10 group-hover:scale-105 transition-transform duration-500"></div>
+                        <i class="fa-solid fa-scroll text-5xl text-slate-700 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">SUPER HEMAT</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1.5 group-hover:text-cyan-500 transition-colors">Banner Outdoor Flexi 280gr</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 mb-4">Cocok untuk media promosi luar ruangan, tahan cuaca panas dan air.</p>
+                        <div class="flex items-baseline gap-1.5 mb-5">
+                            <span class="text-lg font-black text-slate-900">Rp 15.000</span>
+                            <span class="text-xs text-slate-400">/ m²</span>
+                        </div>
+                    </div>
+                    <a href="#calculator" @click="selectProduct('banner', 'f280')" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-center py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-gears"></i> Konfigurasi Order
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="relative bg-slate-100 rounded-2xl h-48 flex items-center justify-center overflow-hidden mb-5">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-pink-400/20 to-magenta-400/10 group-hover:scale-105 transition-transform duration-500"></div>
+                        <i class="fa-solid fa-address-card text-5xl text-slate-700 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-3 left-3 bg-cyan-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">CEPAT 1 HARI</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1.5 group-hover:text-pink-500 transition-colors">Kartu Nama Matte Premium</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 mb-4">Bahan Art Carton 260gr dengan laminasi doff halus mewah, anti air.</p>
+                        <div class="flex items-baseline gap-1.5 mb-5">
+                            <span class="text-lg font-black text-slate-900">Rp 25.000</span>
+                            <span class="text-xs text-slate-400">/ box</span>
+                        </div>
+                    </div>
+                    <a href="#calculator" @click="selectProduct('kartu', 'ac260_doff')" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-center py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-gears"></i> Konfigurasi Order
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="relative bg-slate-100 rounded-2xl h-48 flex items-center justify-center overflow-hidden mb-5">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-yellow-400/20 to-orange-400/10 group-hover:scale-105 transition-transform duration-500"></div>
+                        <i class="fa-solid fa-tags text-5xl text-slate-700 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-3 left-3 bg-slate-950 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">BEST SELLER</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1.5 group-hover:text-yellow-600 transition-colors">Stiker Chromo Bontax A3+</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 mb-4">Potong setengah tembus (kiss-cut), sangat ideal untuk kemasan UMKM.</p>
+                        <div class="flex items-baseline gap-1.5 mb-5">
+                            <span class="text-lg font-black text-slate-900">Rp 12.000</span>
+                            <span class="text-xs text-slate-400">/ lembar</span>
+                        </div>
+                    </div>
+                    <a href="#calculator" @click="selectProduct('stiker', 'chromo')" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-center py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-gears"></i> Konfigurasi Order
+                    </a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="relative bg-slate-100 rounded-2xl h-48 flex items-center justify-center overflow-hidden mb-5">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-purple-400/20 to-indigo-400/10 group-hover:scale-105 transition-transform duration-500"></div>
+                        <i class="fa-solid fa-file-invoice text-5xl text-slate-700 relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">PROMO BULANAN</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1.5 group-hover:text-indigo-500 transition-colors">Brosur HVS 80gr - Rim</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 mb-4">Cetak brosur ekonomis satu sisi untuk penyebaran informasi skala besar.</p>
+                        <div class="flex items-baseline gap-1.5 mb-5">
+                            <span class="text-lg font-black text-slate-900">Rp 120.000</span>
+                            <span class="text-xs text-slate-400">/ pack (100 lembar)</span>
+                        </div>
+                    </div>
+                    <a href="#calculator" @click="selectProduct('brosur', 'ap120')" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-center py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-gears"></i> Konfigurasi Order
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step By Step Guide to Order (Interactive SVG-style workflow) -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Bagaimana Cara Order Online?</h2>
+                <p class="text-slate-600 mt-2">Dapatkan layanan cetak prima hanya dengan 4 langkah mudah tanpa keluar rumah.</p>
+            </div>
+
+            <!-- Steps Progress Component -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Connective Horizontal line for large screen -->
+                <div class="hidden lg:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-cyan-400 via-pink-400 to-yellow-400 -z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative bg-white border border-slate-100 p-6 rounded-3xl shadow-sm text-center z-10 hover:-translate-y-1.5 transition-transform duration-300">
+                    <span class="absolute top-4 right-4 bg-slate-900 text-cyan-400 text-xs font-mono font-black w-7 h-7 rounded-full flex items-center justify-center">01</span>
+                    <div class="w-16 h-16 bg-cyan-50 text-cyan-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Konfigurasi Desain</h3>
+                    <p class="text-xs text-slate-500">Pilih bahan, ukuran, opsi finishing, dan jumlah kuantitas cetak yang Anda butuhkan.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-white border border-slate-100 p-6 rounded-3xl shadow-sm text-center z-10 hover:-translate-y-1.5 transition-transform duration-300">
+                    <span class="absolute top-4 right-4 bg-slate-900 text-pink-400 text-xs font-mono font-black w-7 h-7 rounded-full flex items-center justify-center">02</span>
+                    <div class="w-16 h-16 bg-pink-50 text-pink-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Unggah File Siap Cetak</h3>
+                    <p class="text-xs text-slate-500">Upload desain format PDF/TIFF/CDR beresolusi tinggi dengan mode warna CMYK agar tajam.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-white border border-slate-100 p-6 rounded-3xl shadow-sm text-center z-10 hover:-translate-y-1.5 transition-transform duration-300">
+                    <span class="absolute top-4 right-4 bg-slate-900 text-yellow-500 text-xs font-mono font-black w-7 h-7 rounded-full flex items-center justify-center">03</span>
+                    <div class="w-16 h-16 bg-yellow-50 text-yellow-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Lakukan Pembayaran</h3>
+                    <p class="text-xs text-slate-500">Selesaikan transaksi via transfer bank terverifikasi otomatis demi keamanan.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative bg-white border border-slate-100 p-6 rounded-3xl shadow-sm text-center z-10 hover:-translate-y-1.5 transition-transform duration-300">
+                    <span class="absolute top-4 right-4 bg-slate-900 text-emerald-400 text-xs font-mono font-black w-7 h-7 rounded-full flex items-center justify-center">04</span>
+                    <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Produksi & Kirim</h3>
+                    <p class="text-xs text-slate-500">Pesanan diproduksi dan segera dikirim langsung ke alamat kantor atau rumah Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Order Tracking System -->
+    <section id="order-track" class="py-16 bg-slate-900 text-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl font-black tracking-tight mb-2">Cek Status Pesanan Anda</h2>
+            <p class="text-slate-400 text-sm mb-8">Masukkan kode resi/no invoice pesanan cetak online Anda di bawah ini untuk pemantauan realtime.</p>
+            
+            <div x-data="trackingSystem" class="max-w-xl mx-auto bg-slate-950 border border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" x-model="invoiceNo" placeholder="Contoh: INV-98234-PR" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-cyan-500 focus:outline-none" />
+                    <button @click="trackOrder" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-3.5 px-6 rounded-xl text-sm transition-all shadow-md">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i> Track Order
+                    </button>
+                </div>
+
+                <!-- Tracking Result Simulation -->
+                <div x-show="showResult" x-transition class="mt-8 border-t border-slate-800/80 pt-6 text-left" x-cloak>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <span class="text-xs text-slate-400">NOMOR INVOICE</span>
+                            <p class="font-bold text-cyan-400 font-mono" x-text="invoiceNo"></p>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-xs font-bold" x-text="statusText"></span>
+                    </div>
+
+                    <!-- Steps Timeline -->
+                    <div class="space-y-4">
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-[10px] text-white"><i class="fa-solid fa-check"></i></div>
+                                <div class="w-0.5 h-8 bg-emerald-500"></div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-300">Desain Disetujui (ACC)</h4>
+                                <p class="text-[10px] text-slate-500">12 Juni 2024 - 10:15 WIB</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-[10px] text-white"><i class="fa-solid fa-check"></i></div>
+                                <div class="w-0.5 h-8 bg-emerald-500"></div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-300">Proses Cetak Masal (Produksi)</h4>
+                                <p class="text-[10px] text-slate-500">12 Juni 2024 - 11:30 WIB</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-5 h-5 rounded-full bg-cyan-500 flex items-center justify-center text-[10px] text-white"><i class="fa-solid fa-spinner animate-spin"></i></div>
+                                <div class="w-0.5 h-8 bg-slate-800"></div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-cyan-400">Pengemasan & QC Finishing</h4>
+                                <p class="text-[10px] text-slate-400">Sedang Berlangsung</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center text-[10px] text-slate-400">4</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-500">Kurir Pengiriman</h4>
+                                <p class="text-[10px] text-slate-600">Menunggu antrean pick-up</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branch Locator / Map Section -->
+    <section id="branches" class="py-16 bg-white" x-data="branchFinder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Temukan Outlet Terdekat</h2>
+                <p class="text-slate-600 mt-2">Kunjungi showroom kami di berbagai lokasi strategis untuk melihat langsung sampel bahan.</p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap gap-2 justify-center mb-8">
+                <button @click="setRegion('all')" :class="activeRegion === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'" class="px-4 py-2 rounded-full text-xs font-bold transition-all">Semua Wilayah</button>
+                <button @click="setRegion('Jakarta')" :class="activeRegion === 'Jakarta' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'" class="px-4 py-2 rounded-full text-xs font-bold transition-all">DKI Jakarta</button>
+                <button @click="setRegion('Tangerang')" :class="activeRegion === 'Tangerang' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'" class="px-4 py-2 rounded-full text-xs font-bold transition-all">Tangerang</button>
+                <button @click="setRegion('Bekasi')" :class="activeRegion === 'Bekasi' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'" class="px-4 py-2 rounded-full text-xs font-bold transition-all">Bekasi</button>
+            </div>
+
+            <!-- Branches Cards Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <template x-for="branch in filteredBranches" :key="branch.id">
+                    <div class="bg-white border border-slate-100 shadow-sm p-6 rounded-3xl hover:shadow-md hover:border-cyan-400 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-slate-100 text-slate-700" x-text="branch.region"></span>
+                                <span class="text-xs text-emerald-500 font-semibold"><i class="fa-solid fa-clock mr-1"></i> Buka s.d 21:00</span>
+                            </div>
+                            <h3 class="font-bold text-slate-950 text-lg mb-2" x-text="branch.name"></h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4" x-text="branch.address"></p>
+                        </div>
+                        <div class="border-t border-slate-100 pt-4 mt-2 flex justify-between items-center">
+                            <a :href="branch.mapsUrl" target="_blank" class="text-xs font-bold text-cyan-600 hover:text-cyan-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-location-dot"></i> Navigasi Maps
+                            </a>
+                            <a :href="'https://wa.me/' + branch.wa" target="_blank" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Seals / Corporate Customers -->
+    <section class="py-12 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs uppercase font-extrabold tracking-widest text-slate-400 mb-8">Telah Dipercaya Oleh 10,000+ Bisnis di Indonesia</p>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-40 grayscale hover:grayscale-0 transition-all">
+                <span class="text-xl font-bold tracking-wider font-mono">TELKOM_ID</span>
+                <span class="text-xl font-bold tracking-wider font-mono">BCA_GROUP</span>
+                <span class="text-xl font-bold tracking-wider font-mono">GO_JEK</span>
+                <span class="text-xl font-bold tracking-wider font-mono">PERTAMINA</span>
+                <span class="text-xl font-bold tracking-wider font-mono">TOKOPEDIA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <!-- Branding -->
+            <div class="space-y-4">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-900 overflow-hidden relative">
+                        <div class="absolute inset-0 cmyk-bg-gradient opacity-90"></div>
+                        <span class="relative text-white font-black text-sm z-10">P</span>
+                    </div>
+                    <span class="font-black text-xl tracking-tight text-white">Prima<span class="text-cyan-400">Print</span></span>
+                </a>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Platform digital printing modern berbasis web-to-print. Menghadirkan layanan cetak dengan presisi warna tinggi, kecepatan, dan kenyamanan pemesanan 24 jam.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-tiktok text-sm"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-sm"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-bold text-sm mb-4 text-slate-300 uppercase tracking-wider">Produk Populer</h4>
+                <ul class="space-y-2.5 text-xs text-slate-400">
+                    <li><a href="#calculator" @click="selectProduct('banner')" class="hover:text-cyan-400 transition-colors">Cetak Banner Digital</a></li>
+                    <li><a href="#calculator" @click="selectProduct('kartu')" class="hover:text-cyan-400 transition-colors">Kartu Nama Laminasi</a></li>
+                    <li><a href="#calculator" @click="selectProduct('stiker')" class="hover:text-cyan-400 transition-colors">Stiker Kemasan A3+</a></li>
+                    <li><a href="#calculator" @click="selectProduct('brosur')" class="hover:text-cyan-400 transition-colors">Brosur & Flier Lipat</a></li>
+                </ul>
+            </div>
+
+            <!-- Help Center -->
+            <div>
+                <h4 class="font-bold text-sm mb-4 text-slate-300 uppercase tracking-wider">Bantuan & Panduan</h4>
+                <ul class="space-y-2.5 text-xs text-slate-400">
+                    <li><a href="#order-track" class="hover:text-cyan-400 transition-colors">Cara Lacak Invoice</a></li>
+                    <li><a href="#" class="hover:text-cyan-400 transition-colors">Template File Cetak</a></li>
+                    <li><a href="#" class="hover:text-cyan-400 transition-colors">Ketentuan Toleransi Warna</a></li>
+                    <li><a href="#" class="hover:text-cyan-400 transition-colors">Hubungi Layanan Pengaduan</a></li>
+                </ul>
+            </div>
+
+            <!-- HQ Contact -->
+            <div>
+                <h4 class="font-bold text-sm mb-4 text-slate-300 uppercase tracking-wider">Kantor Pusat</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-3">
+                    Jl. Percetakan Negara Raya No. 45, Cempaka Putih, Jakarta Pusat, DKI Jakarta 10520
+                </p>
+                <div class="space-y-1.5 text-xs text-slate-400">
+                    <p><i class="fa-solid fa-phone text-cyan-400 mr-2"></i> (021) 555-7890</p>
+                    <p><i class="fa-solid fa-envelope text-pink-400 mr-2"></i> corporate@primaprint.co.id</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footnote -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">&copy; 2024 PrimaPrint (PT Prima Grafika Nusantara). Seluruh hak cipta dilindungi undang-undang.</p>
+            <div class="flex items-center gap-3">
+                <span class="text-[10px] text-slate-500 uppercase tracking-widest">Powered by CMYK Precision Engine</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar Drawer (Slide-Over) -->
+    <div x-show="cartDrawerOpen" class="fixed inset-0 z-50 overflow-hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true" x-cloak>
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Backdrop -->
+            <div @click="cartDrawerOpen = false" x-show="cartDrawerOpen" x-transition:enter="ease-in-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in-out duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm transition-opacity"></div>
+
+            <!-- Drawer Container -->
+            <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                <div x-show="cartDrawerOpen" x-transition:enter="transform transition ease-in-out duration-400" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transform transition ease-in-out duration-400" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" class="pointer-events-auto w-screen max-w-md">
+                    <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-2xl">
+                        <!-- Drawer Header -->
+                        <div class="flex items-start justify-between px-6 py-6 border-b border-slate-100">
+                            <h2 class="text-lg font-black text-slate-900 flex items-center gap-2" id="slide-over-title">
+                                <i class="fa-solid fa-cart-shopping text-cyan-500"></i> Keranjang Belanja
+                            </h2>
+                            <button @click="cartDrawerOpen = false" class="text-slate-400 hover:text-slate-500">
+                                <i class="fa-solid fa-xmark text-xl"></i>
+                            </button>
+                        </div>
+
+                        <!-- Drawer Cart Items Body -->
+                        <div class="flex-1 px-6 py-6 space-y-6">
+                            <!-- Empty State -->
+                            <div x-show="cart.length === 0" class="text-center py-12" x-cloak>
+                                <i class="fa-solid fa-basket-shopping text-5xl text-slate-200 mb-4"></i>
+                                <h3 class="font-bold text-slate-700">Keranjang masih kosong</h3>
+                                <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">Silakan atur spesifikasi produk cetak Anda melalui kalkulator harga kami untuk memesan.</p>
+                            </div>
+
+                            <!-- List of Items -->
+                            <template x-for="(item, index) in cart" :key="item.id">
+                                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 flex gap-4 relative">
+                                    <button @click="removeFromCart(index)" class="absolute top-3 right-3 text-slate-400 hover:text-red-500 transition-colors">
+                                        <i class="fa-solid fa-trash-can text-sm"></i>
+                                    </button>
+                                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 flex items-center justify-center text-xl shrink-0">
+                                        <i :class="getProductIcon(item.product)"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-slate-900 text-sm" x-text="item.productName"></h4>
+                                        <div class="text-[10px] text-slate-500 space-y-0.5 mt-1">
+                                            <p>Bahan: <span class="font-medium text-slate-700" x-text="item.materialName"></span></p>
+                                            <p>Finishing: <span class="font-medium text-slate-700" x-text="item.finishingName"></span></p>
+                                            <p>Qty: <span class="font-medium text-slate-700" x-text="item.qty + ' ' + item.unit"></span></p>
+                                        </div>
+                                        <p class="font-extrabold text-sm text-cyan-600 mt-2" x-text="formatRupiah(item.price)"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Drawer Footer Summary -->
+                        <div x-show="cart.length > 0" class="border-t border-slate-100 px-6 py-6 space-y-4" x-cloak>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-500">Subtotal Cetak</span>
+                                <span class="font-black text-slate-900 text-lg" x-text="formatRupiah(getCartTotal())"></span>
+                            </div>
+                            <p class="text-[10px] text-slate-400"><i class="fa-solid fa-circle-info text-yellow-500"></i> Pengiriman akan disesuaikan setelah Anda mengirim instruksi via WhatsApp atau email.</p>
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <button @click="checkoutWhatsApp" class="col-span-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-xl text-center text-xs flex items-center justify-center gap-1.5 shadow-lg">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Kirim Semua Ke WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div x-show="toast.show" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-4" class="fixed bottom-6 right-6 z-50 bg-slate-900 border border-slate-800 text-white px-5 py-4 rounded-2xl shadow-xl flex items-center gap-3" x-cloak>
+        <span class="w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-sm"><i class="fa-solid fa-check"></i></span>
+        <div>
+            <h4 class="font-bold text-xs text-slate-200" x-text="toast.title"></h4>
+            <p class="text-[10px] text-slate-400 mt-0.5" x-text="toast.message"></p>
+        </div>
+    </div>
+
+    <!-- Core App Logic Javascript (AlpineJS models & States) -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            // Hero slider carousel
+            Alpine.data('heroCarousel', () => ({
+                activeSlide: 1,
+                init() {
+                    setInterval(() => {
+                        this.activeSlide = this.activeSlide === 1 ? 2 : 1;
+                    }, 8000);
+                }
+            }));
+
+            // Tracking simulations
+            Alpine.data('trackingSystem', () => ({
+                invoiceNo: '',
+                showResult: false,
+                statusText: 'PROSES PRODUKSI',
+                trackOrder() {
+                    if (this.invoiceNo.trim() === '') {
+                        alert('Silakan masukkan nomor invoice Anda!');
+                        return;
+                    }
+                    this.showResult = true;
+                }
+            }));
+
+            // Branch locator component
+            Alpine.data('branchFinder', () => ({
+                activeRegion: 'all',
+                branches: [
+                    { id: 1, region: 'Jakarta', name: 'Outlet Salemba (Pusat)', address: 'Jl. Percetakan Negara Raya No. 45, Cempaka Putih, Jakarta Pusat', mapsUrl: 'https://maps.google.com', wa: '6281234567890' },
+                    { id: 2, region: 'Jakarta', name: 'Outlet Fatmawati', address: 'Jl. Fatmawati Raya No. 12B, Cilandak, Jakarta Selatan', mapsUrl: 'https://maps.google.com', wa: '6281234567890' },
+                    { id: 3, region: 'Tangerang', name: 'Outlet Gading Serpong', address: 'Ruko Boulevard Gading Serpong Blok AA4 No. 19, Tangerang', mapsUrl: 'https://maps.google.com', wa: '6281234567890' },
+                    { id: 4, region: 'Bekasi', name: 'Outlet KH Noer Ali', address: 'Jl. KH. Noer Ali No. 88, Kalimalang, Bekasi Barat', mapsUrl: 'https://maps.google.com', wa: '6281234567890' },
+                    { id: 5, region: 'Jakarta', name: 'Outlet Mangga Dua', address: 'Ruko Textile Mangga Dua Blok C3 No. 5, Jakarta Utara', mapsUrl: 'https://maps.google.com', wa: '6281234567890' }
+                ],
+                setRegion(region) {
+                    this.activeRegion = region;
+                },
+                get filteredBranches() {
+                    if (this.activeRegion === 'all') {
+                        return this.branches;
+                    }
+                    return this.branches.filter(b => b.region === this.activeRegion);
+                }
+            }));
+
+            // Global app states
+            Alpine.data('globalApp', () => ({
+                mobileMenuOpen: false,
+                cartDrawerOpen: false,
+                cart: [],
+                toast: { show: false, title: '', message: '' },
+                
+                // Print Calculator Master State
+                calc: {
+                    quoteId: '202401',
+                    product: 'banner',
+                    material: 'f280',
+                    size: 'custom',
+                    finishing: 'ring',
+                    qty: 1,
+                    totalPrice: 15000
+                },
+
+                // Product options structures
+                materials: {
+                    banner: [
+                        { id: 'f280', name: 'Flexi China 280gr (Standard)', basePrice: 15000 },
+                        { id: 'f340', name: 'Flexi Korea 340gr (Tebal & Halus)', basePrice: 28000 },
+                        { id: 'korchin', name: 'Flexi Korchin 440gr (Premium Matte)', basePrice: 42000 }
+                    ],
+                    kartu: [
+                        { id: 'ac260', name: 'Art Carton 260gr (Kaku Standard)', basePrice: 25000 },
+                        { id: 'ac310', name: 'Art Carton 310gr (Sangat Tebal)', basePrice: 32000 },
+                        { id: 'linen', name: 'Kertas Linen Jepang (Bertekstur)', basePrice: 48000 }
+                    ],
+                    stiker: [
+                        { id: 'chromo', name: 'Stiker Chromo (Semi Glossy Kertas)', basePrice: 12000 },
+                        { id: 'vinyl', name: 'Stiker Vinyl Putih (Plastik Lentur Waterproof)', basePrice: 19000 },
+                        { id: 'transparan', name: 'Stiker Vinyl Transparan (Waterproof)', basePrice: 22000 }
+                    ],
+                    brosur: [
+                        { id: 'ap120', name: 'Art Paper 120gr (Mengkilap Tipis)', basePrice: 120000 },
+                        { id: 'ap150', name: 'Art Paper 150gr (Mengkilap Sedang)', basePrice: 145000 },
+                        { id: 'hvs80', name: 'Kertas HVS 80gr (Standard Kantor)', basePrice: 95000 }
+                    ]
+                },
+
+                sizes: {
+                    banner: [
+                        { id: 'custom', name: 'Dihitung per m²', modifier: 1 },
+                    ],
+                    kartu: [
+                        { id: 'standard', name: '9 x 5.5 cm (Standard Box)', modifier: 1 }
+                    ],
+                    stiker: [
+                        { id: 'a3', name: 'Lembaran A3+', modifier: 1 }
+                    ],
+                    brosur: [
+                        { id: 'a4', name: 'Ukuran A4', modifier: 1 },
+                        { id: 'a5', name: 'Ukuran A5 (Setengah A4)', modifier: 0.6 }
+                    ]
+                },
+
+                finishings: {
+                    banner: [
+                        { id: 'ring', name: 'Mata Ayam (Lubang Ring Pojok)', priceAdd: 0 },
+                        { id: 'sisa', name: 'Sisa Putihan (Tanpa Ring)', priceAdd: 0 },
+                        { id: 'kolong', name: 'Lipat Selongsong (Untuk Bambu)', priceAdd: 2000 }
+                    ],
+                    kartu: [
+                        { id: 'none', name: 'Tanpa Laminasi', priceAdd: 0 },
+                        { id: 'glossy', name: 'Laminasi Glossy (Mengkilap)', priceAdd: 10000 },
+                        { id: 'doff', name: 'Laminasi Doff (Matte Mewah)', priceAdd: 10000 }
+                    ],
+                    stiker: [
+                        { id: 'kiss', name: 'Kiss Cut (Potong Setengah Tembus)', priceAdd: 0 },
+                        { id: 'die', name: 'Die Cut (Potong Tembus Putus)', priceAdd: 4000 }
+                    ],
+                    brosur: [
+                        { id: 'none', name: 'Tanpa Lipat', priceAdd: 0 },
+                        { id: 'lipat2', name: 'Lipat 2 (Bifold)', priceAdd: 15000 },
+                        { id: 'lipat3', name: 'Lipat 3 (Trifold)', priceAdd: 15000 }
+                    ]
+                },
+
+                init() {
+                    this.updateCalculation();
+                    this.calc.quoteId = Math.floor(100000 + Math.random() * 900000).toString();
+                },
+
+                // Reset calculator parameters on product switch
+                setProduct(productKey) {
+                    this.calc.product = productKey;
+                    this.calc.material = this.materials[productKey][0].id;
+                    this.calc.size = this.sizes[productKey][0].id;
+                    this.calc.finishing = this.finishings[productKey][0].id;
+                    this.calc.qty = productKey === 'brosur' ? 1 : (productKey === 'stiker' ? 5 : 1);
+                    this.updateCalculation();
+                },
+
+                // Direct Category Redirection Selector helper
+                selectProduct(productKey, specificMaterialId = null) {
+                    this.setProduct(productKey);
+                    if (specificMaterialId) {
+                        this.calc.material = specificMaterialId;
+                        this.updateCalculation();
+                    }
+                    // scroll to calculator smoothly
+                    document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+                },
+
+                getQtyUnit() {
+                    switch (this.calc.product) {
+                        case 'banner': return 'Meter Persegi (m²)';
+                        case 'kartu': return 'Box (isi 100)';
+                        case 'stiker': return 'Lembar A3+';
+                        case 'brosur': return 'Pack (isi 100)';
+                        default: return 'Pcs';
+                    }
+                },
+
+                adjustQty(amount) {
+                    this.calc.qty = Math.max(1, this.calc.qty + amount);
+                    this.updateCalculation();
+                },
+
+                updateCalculation() {
+                    const productObj = this.calc.product;
+                    
+                    // Base material price
+                    const materialArr = this.materials[productObj];
+                    const chosenMat = materialArr.find(m => m.id === this.calc.material) || materialArr[0];
+                    let price = chosenMat.basePrice;
+
+                    // Size calculation modifier
+                    const sizeArr = this.sizes[productObj];
+                    const chosenSize = sizeArr.find(s => s.id === this.calc.size) || sizeArr[0];
+                    price = price * chosenSize.modifier;
+
+                    // Finishing flat additions
+                    const finishArr = this.finishings[productObj];
+                    const chosenFinish = finishArr.find(f => f.id === this.calc.finishing) || finishArr[0];
+                    price = price + chosenFinish.priceAdd;
+
+                    // Bulk volume pricing discount simulation
+                    let total = price * this.calc.qty;
+                    if (this.calc.qty >= 10 && this.calc.qty < 50) {
+                        total = total * 0.95; // 5% discount
+                    } else if (this.calc.qty >= 50) {
+                        total = total * 0.90; // 10% discount
+                    }
+
+                    this.calc.totalPrice = Math.round(total);
+                },
+
+                getProductName(key) {
+                    const map = { banner: 'Spanduk / Banner', kartu: 'Kartu Nama', stiker: 'Stiker A3+', brosur: 'Brosur A4' };
+                    return map[key] || key;
+                },
+
+                getMaterialName(prodKey, matKey) {
+                    const arr = this.materials[prodKey];
+                    const obj = arr.find(m => m.id === matKey);
+                    return obj ? obj.name : matKey;
+                },
+
+                getSizeName(prodKey, sizeKey) {
+                    const arr = this.sizes[prodKey];
+                    const obj = arr.find(s => s.id === sizeKey);
+                    return obj ? obj.name : sizeKey;
+                },
+
+                getFinishingName(prodKey, finishKey) {
+                    const arr = this.finishings[prodKey];
+                    const obj = arr.find(f => f.id === finishKey);
+                    return obj ? obj.name : finishKey;
+                },
+
+                getProductIcon(key) {
+                    const map = { banner: 'fa-solid fa-scroll', kartu: 'fa-solid fa-address-card', stiker: 'fa-solid fa-tags', brosur: 'fa-solid fa-file-invoice' };
+                    return map[key] || 'fa-solid fa-print';
+                },
+
+                // Cart Operations
+                addToCart() {
+                    const item = {
+                        id: Date.now(),
+                        product: this.calc.product,
+                        productName: this.getProductName(this.calc.product),
+                        material: this.calc.material,
+                        materialName: this.getMaterialName(this.calc.product, this.calc.material),
+                        size: this.calc.size,
+                        sizeName: this.getSizeName(this.calc.product, this.calc.size),
+                        finishing: this.calc.finishing,
+                        finishingName: this.getFinishingName(this.calc.product, this.calc.finishing),
+                        qty: this.calc.qty,
+                        unit: this.getQtyUnit(),
+                        price: this.calc.totalPrice
+                    };
+                    this.cart.push(item);
+                    this.showToast('Produk Ditambahkan', 'Item berhasil masuk ke keranjang belanja Anda.');
+                },
+
+                removeFromCart(index) {
+                    this.cart.splice(index, 1);
+                    this.showToast('Produk Dihapus', 'Item telah dikeluarkan dari keranjang belanja.');
+                },
+
+                getCartTotal() {
+                    return this.cart.reduce((total, item) => total + item.price, 0);
+                },
+
+                // WhatsApp Formatted Order Redirect (Single Item)
+                sendWhatsApp() {
+                    const waNo = '6281234567890'; // Default central CS
+                    const text = `Halo PrimaPrint, saya mau pesan dengan spesifikasi berikut:\n\n` +
+                        `- Produk: ${this.getProductName(this.calc.product)}\n` +
+                        `- Bahan: ${this.getMaterialName(this.calc.product, this.calc.material)}\n` +
+                        `- Ukuran: ${this.getSizeName(this.calc.product, this.calc.size)}\n` +
+                        `- Finishing: ${this.getFinishingName(this.calc.product, this.calc.finishing)}\n` +
+                        `- Kuantitas: ${this.calc.qty} ${this.getQtyUnit()}\n\n` +
+                        `*Estimasi Biaya:* ${this.formatRupiah(this.calc.totalPrice)}\n\n` +
+                        `Mohon info instruksi pembayaran & pengiriman file desain. Terima kasih!`;
+                    
+                    window.open(`https://wa.me/${waNo}?text=${encodeURIComponent(text)}`, '_blank');
+                },
+
+                // Checkout Cart elements to WhatsApp
+                checkoutWhatsApp() {
+                    const waNo = '6281234567890';
+                    let text = `Halo PrimaPrint, saya ingin memproses order keranjang belanja berikut:\n\n`;
+                    
+                    this.cart.forEach((item, index) => {
+                        text += `*Item #${index + 1} - ${item.productName}*\n`;
+                        text += `- Bahan: ${item.materialName}\n`;
+                        text += `- Finishing: ${item.finishingName}\n`;
+                        text += `- Qty: ${item.qty} ${item.unit}\n`;
+                        text += `- Subtotal: ${this.formatRupiah(item.price)}\n\n`;
+                    });
+
+                    text += `*TOTAL ESTIMASI:* ${this.formatRupiah(this.getCartTotal())}\n\n`;
+                    text += `Mohon bantu proses pesanan saya lebih lanjut. Terima kasih!`;
+
+                    window.open(`https://wa.me/${waNo}?text=${encodeURIComponent(text)}`, '_blank');
+                },
+
+                // Utility formatters
+                formatRupiah(number) {
+                    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+                },
+
+                showToast(title, message) {
+                    this.toast.title = title;
+                    this.toast.message = message;
+                    this.toast.show = true;
+                    setTimeout(() => {
+                        this.toast.show = false;
+                    }, 4000);
+                }
+            }));
+        });
+    </script>
+</body>
+</html>
